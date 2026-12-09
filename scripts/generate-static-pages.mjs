@@ -49,7 +49,7 @@ a{color:#1d4ed8} nav{margin:1rem 0;display:flex;flex-wrap:wrap;gap:.75rem} h1{li
 <nav>
 <a href="/">Transcribe</a>
 <a href="/about/">About</a>
-<a href="/how-to-transcribe-audio-to-text-in-the-browser">How-to</a>
+<a href="/how-to-transcribe-audio-to-text-in-the-browser/">How-to</a>
 <a href="https://free-text-to-speech.web-free.site">Text to Speech</a>
 </nav>
 </header>
@@ -116,40 +116,254 @@ const pages = [
 <h1>Terms of Use</h1>
 <p>Free Speech to Text is provided "as is" without warranty. Transcription accuracy depends on audio quality, accent, and language. Do not rely on output for legal, medical, or safety-critical decisions without human review.</p>
 <p>You are responsible for complying with laws when recording or transcribing third-party speech. The software is offered under the licenses of its upstream components (see <a href="/about/">About</a>).</p>
-<p>By using this site you accept these terms and our <a href="/privacy">Privacy Policy</a>.</p>`,
+<p>By using this site you accept these terms and our <a href="/privacy/">Privacy Policy</a>.</p>`,
   },
   {
     slug: "how-to-transcribe-audio-to-text-in-the-browser",
-    title: "How to Transcribe Audio to Text in the Browser",
+    title: "How to Transcribe Audio to Text in the Browser (Free, Local Whisper)",
     description:
-      "Step-by-step guide to transcribe audio or video files and microphone input locally with Whisper in the browser.",
+      "Upload audio or video, record from your microphone, and transcribe speech to text in the browser with Whisper. Model caching, language tips, privacy, and troubleshooting.",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Does transcription upload my files to a server?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "No. After the Whisper model is cached, audio is processed in your browser. We do not operate a transcription API or receive your recordings.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What files can I transcribe?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "You can upload any audio or video file your browser can decode (via the file picker or drag and drop), or record live from your microphone.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Why does the first visit take so long?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Clicking Load model downloads the onnx-community whisper-base_timestamped weights from Hugging Face and stores them in your browser cache. Later visits reuse the cache and start much faster.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Which spoken languages are supported?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Whisper is multilingual. The UI highlights English, French, and Swahili for quick selection; pick the language that matches most of the speech for best accuracy.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What should I do if the model fails to load?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Use a recent Chrome or Edge browser, allow the download to finish, free memory by closing other tabs, and retry. The app uses WebGPU when available and falls back to WebAssembly.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I export subtitles after transcribing?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. After transcription you can copy plain text, download TXT, or download SRT subtitles built from word-level timestamps.",
+            },
+          },
+        ],
+      },
+    ],
     body: `
 <h1>How to transcribe audio to text in the browser</h1>
+<p>You can <a href="/">transcribe audio to text for free in your browser</a> without installing desktop software. Free Speech to Text runs OpenAI Whisper through Transformers.js on your device, so your recording or upload stays local while you get a transcript with word-level timestamps.</p>
+<h2>What you can transcribe</h2>
+<p>The tool accepts two kinds of input:</p>
+<ul>
+<li><strong>Audio or video files</strong> — drag and drop onto the media area or use the file picker. The page accepts <code>audio/*</code> and <code>video/*</code> types; your browser decodes the file and passes 16 kHz mono samples to Whisper. If decoding fails, convert the file to MP3 or WAV with any converter and try again.</li>
+<li><strong>Live microphone</strong> — click <strong>Start microphone</strong> to record, then transcribe the capture the same way as an uploaded file.</li>
+</ul>
+<p>You can also load the built-in demo clip to see how transcription works before using your own media.</p>
+<h2>Step-by-step workflow</h2>
 <ol>
-<li>Visit <a href="/">Free Speech to Text</a> and click <strong>Load model</strong>. The multilingual Whisper model downloads once and caches locally.</li>
-<li>Choose the <strong>spoken language</strong> (English, French, or Swahili).</li>
-<li>Upload an audio/video file or use <strong>Start microphone</strong> to record.</li>
-<li>Click <strong>Transcribe</strong>. Word-level timestamps appear in the transcript panel.</li>
-<li>Copy text or download TXT/SRT exports. Nothing is sent to our servers.</li>
+<li>Open the <a href="/">home page</a> and click <strong>Load model</strong>. The first time, the app downloads the <code>whisper-base_timestamped</code> ONNX model from Hugging Face and caches it in your browser (often around 150–200 MB depending on WebGPU vs WASM). Keep the tab open until loading finishes.</li>
+<li>Select the <strong>spoken language</strong>: English, French, or Swahili buttons set Whisper’s language hint. Choose the language spoken most often in the recording.</li>
+<li>Add audio — upload a file or record from the microphone — then click <strong>Transcribe</strong>.</li>
+<li>Review the transcript. Words are clickable and highlight as playback time advances when you use the media player.</li>
+<li>Use <strong>Copy text</strong>, <strong>Download TXT</strong>, or <strong>Download SRT</strong> to save the result. For subtitle workflow details, see <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a>.</li>
 </ol>
-<p>Tip: Use headphones when recording to reduce echo. For long files, keep the tab active until transcription completes.</p>`,
+<h2>Model download, caching, and performance</h2>
+<p>Whisper runs entirely in the browser using a Web Worker. When WebGPU is available, inference is faster; otherwise the app uses WebAssembly. Either way, the model files are fetched once per browser profile and reused on return visits.</p>
+<p>Transcription speed depends on file length, CPU or GPU power, and how many other tabs are open. Long meetings or podcasts can take several minutes — leave the tab focused and avoid putting the laptop to sleep until the progress indicator completes.</p>
+<h2>Accuracy tips</h2>
+<ul>
+<li><strong>Microphone quality</strong> — built-in laptop mics work, but a USB mic or headset close to the speaker reduces room echo.</li>
+<li><strong>Background noise</strong> — fans, street noise, and overlapping voices cause word errors; record in a quiet room when possible.</li>
+<li><strong>Accents and pace</strong> — Whisper handles many accents, but fast speech or heavy jargon still needs a human pass before publishing.</li>
+<li><strong>Language choice</strong> — mismatched language settings produce gibberish; switch to the dominant language in the clip.</li>
+<li><strong>Headphones when recording</strong> — prevents speaker bleed into the mic during live capture.</li>
+</ul>
+<h2>Privacy</h2>
+<p>Speech recognition does not send your audio or transcript to Free Speech to Text servers. Model weights come from Hugging Face’s CDN and are stored locally. Third-party ads on the site follow their own privacy policies (see our <a href="/privacy/">Privacy Policy</a>).</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Model fails to load</strong> — refresh, disable aggressive blockers for the model CDN, and try Chrome or Edge. Clear site data only if you need to reset a corrupted cache.</li>
+<li><strong>Tab feels slow or freezes</strong> — close other heavy tabs, prefer WebGPU-capable hardware, and split very long files into shorter segments before uploading.</li>
+<li><strong>Unsupported format</strong> — if <code>decodeAudioData</code> throws an error, re-encode to MP3 or WAV.</li>
+<li><strong>Empty transcript</strong> — confirm audio is not silent, language matches speech, and transcription was run after the model reached the ready state.</li>
+</ul>
+<p>Related guides: <a href="/how-to-transcribe-a-voice-note-to-text/">how to transcribe a voice note to text</a> and <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl>
+<dt>Does transcription upload my files to a server?</dt>
+<dd>No. Processing happens in your browser after the model is cached.</dd>
+<dt>What files can I transcribe?</dt>
+<dd>Any audio or video file your browser can decode, plus live microphone input.</dd>
+<dt>Why does the first visit take so long?</dt>
+<dd>The Whisper ONNX model downloads once and is stored in your browser cache.</dd>
+<dt>Which spoken languages are supported?</dt>
+<dd>Whisper is multilingual; the UI highlights English, French, and Swahili.</dd>
+<dt>What if the model fails to load?</dt>
+<dd>Use a recent browser, allow the download, free memory, and retry (WebGPU or WASM).</dd>
+<dt>Can I export subtitles?</dt>
+<dd>Yes — download SRT or TXT after transcription completes.</dd>
+</dl>
+<p><a href="/">← Start transcribing</a></p>`,
   },
   {
     slug: "how-to-export-speech-to-text-as-srt",
-    title: "How to Export Speech to Text as SRT",
+    title: "How to Export Speech to Text as SRT Subtitles (Free Browser Tool)",
     description:
-      "Export browser transcriptions as SRT subtitle files using Whisper word timestamps.",
+      "Create SRT subtitle files from Whisper word timestamps: format basics, fixing cue timing, YouTube and video editor import, and TXT vs SRT vs VTT.",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "What is an SRT file?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "SRT (SubRip) is a plain-text subtitle format. Each cue has an index number, a start and end time line, and one or more lines of caption text.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How does Free Speech to Text build SRT cues?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Whisper returns word-level timestamps. The app groups words into cues until roughly eight words, five seconds, or about 42 characters are reached, then starts a new cue.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I edit SRT timing after download?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. Open the .srt file in any text editor or a subtitle editor and adjust the time lines or split long cues.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Does the site upload my audio when I export SRT?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "No. Transcription and SRT generation run locally in your browser; only the model weights are downloaded from Hugging Face.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What is the difference between TXT and SRT export?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "TXT is plain speech without timings. SRT includes start and end times for each caption block so players and editors can show subtitles in sync with video.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Why would timing look wrong on very long clips?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "If word timestamps span longer than Whisper’s chunk window, the app automatically retries transcription with a 29-second chunk length to keep cues aligned.",
+            },
+          },
+        ],
+      },
+    ],
     body: `
 <h1>How to export speech to text as SRT</h1>
-<p>After transcription on <a href="/">Free Speech to Text</a>, click <strong>Download SRT</strong>. Subtitle cues are built from Whisper word timestamps.</p>
-<p>If timing spans look too long for a single chunk, the app automatically retries inference with a 29-second chunk length.</p>
-<p>Import the <code>.srt</code> file into video editors (DaVinci Resolve, Premiere, etc.) or upload to YouTube as captions.</p>`,
-  },  {
+<p>Subtitles make video searchable, accessible, and easier to edit. With <a href="/">Free Speech to Text</a> you can <strong>transcribe audio to text for free in your browser</strong>, then click <strong>Download SRT</strong> to save a standard SubRip file built from Whisper’s word-level timestamps — no desktop transcoder required.</p>
+<h2>What is an SRT file?</h2>
+<p>SRT (SubRip Text) is a simple, widely supported subtitle format. Each <em>cue</em> is a numbered block: a time range in <code>hours:minutes:seconds,milliseconds</code> form, followed by the caption text. Players and editors read these blocks sequentially.</p>
+<p>Example cue (line breaks matter in a real file):</p>
+<pre>1
+00:00:01,000 --> 00:00:04,000
+Welcome to the demo video.
+
+2
+00:00:04,200 --> 00:00:07,800
+Today we export captions from the browser.</pre>
+<h2>From word timestamps to subtitle cues</h2>
+<p>Whisper does not output SRT directly. It returns a sequence of words, each with a <code>[start, end]</code> time in seconds. Free Speech to Text groups those words into readable cues using rules similar to broadcast captioning: a new cue starts when the current group reaches about eight words, five seconds of duration, or roughly 42 characters on one line — whichever comes first. The first word’s start time becomes the cue start; the last word’s end time becomes the cue end.</p>
+<p>Click any word in the transcript to jump the media player to that moment, which helps you spot places where a cue should be split manually in an editor.</p>
+<p>On some long files, individual word spans can exceed Whisper’s default chunk window. When that happens, the worker automatically re-runs inference with a <strong>29-second chunk length</strong> so timestamps stay inside a valid range. You still export SRT the same way after transcription completes.</p>
+<h2>How to export SRT from the tool</h2>
+<ol>
+<li>On the <a href="/">home page</a>, load the model, choose the spoken language, and transcribe your audio or video.</li>
+<li>Proofread the transcript — fix names and numbers in the on-screen text if you plan to reuse captions verbatim.</li>
+<li>Click <strong>Download SRT</strong>. The browser saves <code>transcript.srt</code> with UTF-8 text.</li>
+</ol>
+<p>For a full transcription walkthrough (files, microphone, caching), see <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a>. For short messaging clips, see <a href="/how-to-transcribe-a-voice-note-to-text/">how to transcribe a voice note to text</a>.</p>
+<h2>Fixing cues that are too long or out of sync</h2>
+<p>Automatic grouping is a starting point, not a finished broadcast master. Common fixes:</p>
+<ul>
+<li><strong>Text editor</strong> — open the <code>.srt</code> in VS Code, Notepad++, or any plain-text editor. Split a long cue into two blocks with new index numbers and adjusted time lines; shift commas in timestamps only inside the <code>--&gt;</code> line.</li>
+<li><strong>Subtitle editor</strong> — tools such as Subtitle Edit or Aegisub provide waveforms and snap-to-frame nudging if you need frame-accurate broadcast work.</li>
+<li><strong>On-screen drift</strong> — if all cues are consistently early or late, nudge every start/end line by the same offset rather than retyping each cue.</li>
+<li><strong>Re-transcribe noisy sections</strong> — when a passage is wrong, fix the text in the transcript before exporting, or edit only those cues in the SRT file.</li>
+</ul>
+<h2>Import SRT into common apps</h2>
+<ul>
+<li><strong>YouTube</strong> — YouTube Studio → your video → Subtitles → Upload file → choose SubRip <code>.srt</code>. Review auto-sync in the editor and publish when satisfied.</li>
+<li><strong>DaVinci Resolve</strong> — Media Pool or timeline: File → Import → Subtitle, or drag the <code>.srt</code> onto the timeline; style in the Inspector.</li>
+<li><strong>Adobe Premiere Pro</strong> — File → Import, select the SRT, and add the caption track to your sequence; use Captions workspace for font and position.</li>
+<li><strong>VLC</strong> — while playing, Subtitle → Add Subtitle File, or place a file named like your video with the same base name in the same folder for auto-load.</li>
+</ul>
+<h2>TXT vs SRT vs VTT (brief comparison)</h2>
+<ul>
+<li><strong>TXT</strong> — plain transcript from <strong>Download TXT</strong> or <strong>Copy text</strong>; no timing metadata. Best for articles, notes, and search indexes.</li>
+<li><strong>SRT</strong> — SubRip format with numbered cues and comma-based timestamps (<code>00:00:01,000</code>). Supported almost everywhere, including YouTube upload and most NLEs.</li>
+<li><strong>VTT</strong> — WebVTT uses a <code>WEBVTT</code> header and dot milliseconds (<code>00:00:01.000</code>). Preferred for HTML5 <code>&lt;track&gt;</code> elements. This tool exports SRT and TXT; convert SRT→VTT in a subtitle editor if a web player requires VTT.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<dl>
+<dt>What is an SRT file?</dt>
+<dd>A plain-text subtitle format with numbered cues, time ranges, and caption lines.</dd>
+<dt>How are cues built from Whisper?</dt>
+<dd>Words are grouped until roughly eight words, five seconds, or 42 characters, using each word’s timestamp.</dd>
+<dt>Can I edit timing after export?</dt>
+<dd>Yes — use a text editor or dedicated subtitle editor to adjust or split cues.</dd>
+<dt>Is my audio uploaded?</dt>
+<dd>No — transcription and export run locally in your browser.</dd>
+<dt>TXT vs SRT?</dt>
+<dd>TXT has no timings; SRT includes sync times for video players and editors.</dd>
+<dt>What if timing drifts on long media?</dt>
+<dd>The app may retry with a 29-second chunk length; you can still fine-tune the downloaded SRT.</dd>
+</dl>
+<p><a href="/">← Transcribe and export SRT</a></p>`,
+  },
+  {
     slug: "how-to-transcribe-a-voice-note-to-text",
     title: "How to Transcribe a Voice Note to Text for Free",
     description:
       "Turn a voice message or phone recording into text in your browser with Whisper: save the audio file, load the model, transcribe, then copy or download TXT.",
-    jsonLd: [{"@context": "https://schema.org", "@type": "HowTo", "name": "How to transcribe a voice note to text", "description": "Turn a voice message or phone recording into text in your browser with Whisper: save the audio file, load the model, transcribe, then copy or download TXT.", "inLanguage": "en", "url": "https://free-speech-to-text.web-free.site/how-to-transcribe-a-voice-note-to-text", "step": [{"@type": "HowToStep", "position": 1, "name": "Save the voice note as a file", "text": "Export or share the voice message from your messaging or recorder app so you have an audio file on your device."}, {"@type": "HowToStep", "position": 2, "name": "Load the model", "text": "Open Free Speech to Text and click Load model; the Whisper model is downloaded once and cached."}, {"@type": "HowToStep", "position": 3, "name": "Pick the language and upload", "text": "Choose the spoken language, then upload the audio file."}, {"@type": "HowToStep", "position": 4, "name": "Transcribe and export", "text": "Click Transcribe, check the text, then use Copy text or Download TXT."}]}],
+    jsonLd: [{"@context": "https://schema.org", "@type": "HowTo", "name": "How to transcribe a voice note to text", "description": "Turn a voice message or phone recording into text in your browser with Whisper: save the audio file, load the model, transcribe, then copy or download TXT.", "inLanguage": "en", "url": "https://free-speech-to-text.web-free.site/how-to-transcribe-a-voice-note-to-text/", "step": [{"@type": "HowToStep", "position": 1, "name": "Save the voice note as a file", "text": "Export or share the voice message from your messaging or recorder app so you have an audio file on your device."}, {"@type": "HowToStep", "position": 2, "name": "Load the model", "text": "Open Free Speech to Text and click Load model; the Whisper model is downloaded once and cached."}, {"@type": "HowToStep", "position": 3, "name": "Pick the language and upload", "text": "Choose the spoken language, then upload the audio file."}, {"@type": "HowToStep", "position": 4, "name": "Transcribe and export", "text": "Click Transcribe, check the text, then use Copy text or Download TXT."}]}],
     body: `
 <h1>How to transcribe a voice note to text</h1>
 <p>Voice notes are quick to send but slow to search, quote or forward as text. You can transcribe one in your browser with <a href="/">Free Speech to Text</a>: the Whisper model runs on your device, so the recording is not uploaded to our servers.</p>
@@ -175,7 +389,7 @@ const pages = [
 <li>Long recordings take longer; for a very long message, split the audio into shorter parts.</li>
 <li>If the language is mixed, choose the language spoken most often.</li>
 </ul>
-<p>Related guides: <a href="/how-to-transcribe-audio-to-text-in-the-browser">how to transcribe audio to text in the browser</a> and <a href="/how-to-export-speech-to-text-as-srt">how to export speech to text as SRT</a>.</p>`,
+<p>Related guides: <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a> and <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a>.</p>`,
   },
 ];
 
@@ -185,7 +399,7 @@ if (!fs.existsSync(dist)) {
 }
 
 for (const p of pages) {
-  const canonical = `${SITE}/${p.slug}`;
+  const canonical = `${SITE}/${p.slug}/`;
   const dir = path.join(dist, p.slug);
   fs.mkdirSync(dir, { recursive: true });
   const html = pageShell({
