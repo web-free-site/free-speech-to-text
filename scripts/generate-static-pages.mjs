@@ -363,10 +363,129 @@ Today we export captions from the browser.</pre>
     title: "How to Transcribe a Voice Note to Text for Free",
     description:
       "Turn a voice message or phone recording into text in your browser with Whisper: save the audio file, load the model, transcribe, then copy or download TXT.",
-    jsonLd: [{"@context": "https://schema.org", "@type": "HowTo", "name": "How to transcribe a voice note to text", "description": "Turn a voice message or phone recording into text in your browser with Whisper: save the audio file, load the model, transcribe, then copy or download TXT.", "inLanguage": "en", "url": "https://free-speech-to-text.web-free.site/how-to-transcribe-a-voice-note-to-text/", "step": [{"@type": "HowToStep", "position": 1, "name": "Save the voice note as a file", "text": "Export or share the voice message from your messaging or recorder app so you have an audio file on your device."}, {"@type": "HowToStep", "position": 2, "name": "Load the model", "text": "Open Free Speech to Text and click Load model; the Whisper model is downloaded once and cached."}, {"@type": "HowToStep", "position": 3, "name": "Pick the language and upload", "text": "Choose the spoken language, then upload the audio file."}, {"@type": "HowToStep", "position": 4, "name": "Transcribe and export", "text": "Click Transcribe, check the text, then use Copy text or Download TXT."}]}],
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: "How to transcribe a voice note to text",
+        description:
+          "Turn a voice message or phone recording into text in your browser with Whisper: save the audio file, load the model, transcribe, then copy or download TXT.",
+        inLanguage: "en",
+        url: "https://free-speech-to-text.web-free.site/how-to-transcribe-a-voice-note-to-text/",
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Save the voice note as a file",
+            text: "Export or share the voice message from your messaging or recorder app so you have an audio file on your device.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Load the model",
+            text: "Open Free Speech to Text and click Load model; the Whisper model is downloaded once and cached.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 3,
+            name: "Pick the language and upload",
+            text: "Choose the spoken language, then upload the audio file.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 4,
+            name: "Transcribe and export",
+            text: "Click Transcribe, check the text, then use Copy text or Download TXT.",
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Can I transcribe a WhatsApp or Telegram voice note without uploading it?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. Save or share the voice message as an audio file on your device, open Free Speech to Text, and upload it. Whisper runs in your browser; the voice note is not sent to our servers for transcription.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What audio format should my voice note be in?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Use any file your browser can decode—common voice-note formats include Opus or OGG, M4A, MP3, and WAV. The app accepts audio and video types via drag and drop or the file picker. If decoding fails, convert the clip to MP3 or WAV and try again.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Does this work for French or Swahili voice messages?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. Click the English, French, or Swahili spoken-language buttons before you transcribe so Whisper uses the matching language hint. Pick the language spoken for most of the message for the best results.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Why are names, numbers, or overlapping speakers wrong in the transcript?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Whisper guesses uncommon names, long digit strings, and speech buried under noise or two people talking at once. Record or export the clearest copy you have, choose the correct language, and proofread before you publish or forward the text.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I get subtitles from a voice note?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. After transcription, click Download SRT to save a subtitle file built from word-level timestamps. For how cues are grouped and edited, see the SRT export guide on this site.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Is my voice note sent to your servers?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "No. Transcription runs locally in your browser after the Whisper model is downloaded from Hugging Face and cached. We do not operate a transcription API or receive your recordings.",
+            },
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://free-speech-to-text.web-free.site/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "How to transcribe a voice note to text",
+            item: "https://free-speech-to-text.web-free.site/how-to-transcribe-a-voice-note-to-text/",
+          },
+        ],
+      },
+    ],
     body: `
 <h1>How to transcribe a voice note to text</h1>
-<p>Voice notes are quick to send but slow to search, quote or forward as text. You can transcribe one in your browser with <a href="/">Free Speech to Text</a>: the Whisper model runs on your device, so the recording is not uploaded to our servers.</p>
+<p>Voice notes are quick to send but slow to search, quote, or forward as plain text. With <a href="/">Free Speech to Text</a> you can turn a saved voice message or phone memo into a transcript in your browser: Whisper runs on your device, so the recording is not uploaded for transcription. For longer files or live microphone input, see <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a>.</p>
+<h2>Saving a voice note as a file</h2>
+<p>Most apps keep voice messages inside the chat until you export them. You need a normal audio file on your computer or phone before you upload it to the transcribe page.</p>
+<ul>
+<li><strong>WhatsApp</strong> — Forward to yourself, use Share or Save to files, or download the attachment from WhatsApp Web or desktop. Clips are often <code>.opus</code> or OGG.</li>
+<li><strong>Telegram</strong> — Use save, export, or forward-to-files on mobile, or download the audio from Telegram Desktop.</li>
+<li><strong>iPhone Voice Memos</strong> — Share to Files, AirDrop to a Mac, or email the recording (typically M4A).</li>
+<li><strong>Android voice recorder</strong> — Share from Recorder or Google Recorder to Drive or Downloads (often M4A, MP3, or WAV).</li>
+</ul>
+<p>Only transcribe audio you have permission to use, especially messages from other people.</p>
+<h2>Common formats and decode errors</h2>
+<p>Voice notes often arrive as <strong>Opus in OGG</strong>, <strong>M4A</strong>, <strong>MP3</strong>, or <strong>WAV</strong>. The app accepts <code>audio/*</code> and <code>video/*</code> via drag and drop or the file picker, then decodes audio in the browser like the home-page media player. If decoding fails, convert to MP3 or WAV and upload again. Split very long memos if the tab runs low on memory.</p>
 <h2>1. Get the voice note as an audio file</h2>
 <ul>
 <li><strong>Messaging apps</strong>: most let you share or export a voice message to your phone&#39;s files, or save it from the desktop or web version of the app. Voice messages are often in Opus/OGG or M4A format.</li>
@@ -376,20 +495,43 @@ Today we export captions from the browser.</pre>
 <h2>2. Load the model</h2>
 <p>Open the <a href="/">home page</a> and click <strong>Load model</strong>. The first load downloads the multilingual Whisper model and caches it in your browser, so it takes longer than later visits. A recent desktop browser is the most reliable; on a phone, close other tabs to free memory.</p>
 <h2>3. Choose the spoken language and upload</h2>
-<p>Pick <strong>English</strong>, <strong>French</strong> or <strong>Swahili</strong> (other Whisper languages are under the advanced option), then upload the audio file. If your browser cannot decode the file format, convert it to MP3 or WAV first with any audio converter and try again.</p>
+<p>Under <strong>Spoken language</strong>, pick <strong>English</strong>, <strong>French</strong>, or <strong>Swahili</strong>. French and Swahili voice notes use the same upload and <strong>Transcribe</strong> flow; choose the language spoken for most of the message. Drag the file onto the media area or use the file picker. <strong>Start microphone</strong> on the home page can capture a replay, but the exported file usually sounds clearer.</p>
 <h2>4. Transcribe, check, and export</h2>
 <ol>
 <li>Click <strong>Transcribe</strong> and keep the tab open until it finishes.</li>
 <li>Read the result: names, numbers and words spoken over background noise are the usual mistakes, so correct them before you reuse the text.</li>
 <li>Use <strong>Copy text</strong> to paste it into a message or document, or <strong>Download TXT</strong> to keep a file. <strong>Download SRT</strong> gives timed subtitles if you need them.</li>
 </ol>
+<h2>What to do with the transcript</h2>
+<p>After transcription, use <strong>Copy text</strong> for email or chat, <strong>Download TXT</strong> for a file archive, or <strong>Download SRT</strong> for timed subtitles built from word timestamps. If clipboard access is blocked, Copy text falls back to a TXT download. For cue editing and video workflows, read <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a>. Click a word in the transcript to jump the player to that moment when your clip is loaded.</p>
 <h2>Tips for better results</h2>
 <ul>
 <li>Clear speech close to the microphone transcribes far better than a noisy street recording.</li>
 <li>Long recordings take longer; for a very long message, split the audio into shorter parts.</li>
 <li>If the language is mixed, choose the language spoken most often.</li>
+<li><strong>Background noise</strong> — traffic, cafés, and speakerphone echo confuse Whisper; export the quietest take you have.</li>
+<li><strong>Overlapping voices</strong> — two people talking at once often produce missing words; transcribe one speaker when you can.</li>
+<li><strong>Names and numbers</strong> — rare names, codes, and long digit strings need a quick proofread before you forward the text.</li>
 </ul>
-<p>Related guides: <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a> and <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a>.</p>`,
+<h2>Privacy</h2>
+<p>Your voice note is not sent to Free Speech to Text for processing. Whisper runs in a browser Web Worker; model weights download from Hugging Face once and cache locally. See the <a href="/privacy/">Privacy Policy</a> for how ads on the page are handled.</p>
+<h2>Frequently asked questions</h2>
+<dl>
+<dt>Can I transcribe a WhatsApp or Telegram voice note without uploading it?</dt>
+<dd>Yes. Save or share the voice message as an audio file on your device, open Free Speech to Text, and upload it. Whisper runs in your browser; the voice note is not sent to our servers for transcription.</dd>
+<dt>What audio format should my voice note be in?</dt>
+<dd>Use any file your browser can decode—common voice-note formats include Opus or OGG, M4A, MP3, and WAV. The app accepts audio and video types via drag and drop or the file picker. If decoding fails, convert the clip to MP3 or WAV and try again.</dd>
+<dt>Does this work for French or Swahili voice messages?</dt>
+<dd>Yes. Click the English, French, or Swahili spoken-language buttons before you transcribe so Whisper uses the matching language hint. Pick the language spoken for most of the message for the best results.</dd>
+<dt>Why are names, numbers, or overlapping speakers wrong in the transcript?</dt>
+<dd>Whisper guesses uncommon names, long digit strings, and speech buried under noise or two people talking at once. Record or export the clearest copy you have, choose the correct language, and proofread before you publish or forward the text.</dd>
+<dt>Can I get subtitles from a voice note?</dt>
+<dd>Yes. After transcription, click Download SRT to save a subtitle file built from word-level timestamps. For how cues are grouped and edited, see the SRT export guide on this site.</dd>
+<dt>Is my voice note sent to your servers?</dt>
+<dd>No. Transcription runs locally in your browser after the Whisper model is downloaded from Hugging Face and cached. We do not operate a transcription API or receive your recordings.</dd>
+</dl>
+<p>Related guides: <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a> · <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a> · <a href="/">transcribe on the home page</a></p>
+<p><a href="/">← Start transcribing</a></p>`,
   },
 ];
 
