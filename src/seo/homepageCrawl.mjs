@@ -71,6 +71,13 @@ export function homepageSeoAndFaqHtml() {
 <li><strong>Content creators:</strong> Draft blog posts or show notes from podcast audio while keeping raw media offline until you choose to publish.</li>
 </ul>
 <p>The interface uses WebGPU when your browser exposes a compatible GPU adapter, and falls back to WebAssembly otherwise. That keeps the same Whisper weights while trading speed for broader device support. Desktop laptops typically finish short clips in seconds after the model is warm; very long files may need patience on phones or low-memory tabs. Close unused tabs if loading stalls, and prefer wired headphones when recording live for cleaner input levels.</p>
+<h2 id="seo-guides-heading">Guides on this site</h2>
+<ul>
+<li><a href="/how-to-transcribe-audio-to-text-in-the-browser/">How to transcribe audio to text in the browser</a></li>
+<li><a href="/how-to-export-speech-to-text-as-srt/">How to export speech to text as SRT</a></li>
+<li><a href="/how-to-transcribe-a-voice-note-to-text/">How to transcribe a voice note to text</a></li>
+<li><a href="/how-to-convert-mp3-to-text-for-free/">How to convert MP3 to text for free</a></li>
+</ul>
 <p>Accuracy depends on microphone quality, background noise, and accent. Whisper handles many accents well, but always proofread legal, medical, or published material. For export specifics, see <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a> and <a href="/how-to-transcribe-a-voice-note-to-text/">transcribe a voice note</a>.</p>
 </section>
 <section aria-labelledby="faq-heading">

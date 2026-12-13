@@ -12,7 +12,7 @@ const BANNER = (key, w, h) =>
 const footer = `
 <footer style="margin-top:2rem;padding:1.5rem 1rem;border-top:1px solid #e5e7eb;font-size:.875rem;color:#4b5563">
 <p><strong>Free Speech to Text</strong> — Based on <a href="https://github.com/huggingface/transformers.js-examples/tree/main/whisper-word-timestamps">whisper-word-timestamps</a> (Apache-2.0). Uses <a href="https://github.com/openai/whisper">OpenAI Whisper</a>, <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a>, and <a href="https://huggingface.co/onnx-community/whisper-base_timestamped">onnx-community/whisper-base_timestamped</a>. Hub: <a href="https://web-free.site">web-free.site</a> · <a href="https://free-text-to-speech.web-free.site">Free Text to Speech</a></p>
-<p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/how-to-transcribe-audio-to-text-in-the-browser/">How-to</a> · <a href="/how-to-export-speech-to-text-as-srt/">SRT export</a> · <a href="/how-to-transcribe-a-voice-note-to-text/">Voice notes</a> · <a href="https://araplhn.org/4/b0bd321d050f36ee3f1b36c02b48f12e" rel="noopener sponsored">Partner link</a></p>
+<p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/how-to-transcribe-audio-to-text-in-the-browser/">How-to</a> · <a href="/how-to-export-speech-to-text-as-srt/">SRT export</a> · <a href="/how-to-transcribe-a-voice-note-to-text/">Voice notes</a> · <a href="/how-to-convert-mp3-to-text-for-free/">MP3 to text</a> · <a href="https://araplhn.org/4/b0bd321d050f36ee3f1b36c02b48f12e" rel="noopener sponsored">Partner link</a></p>
 </footer>`;
 
 const headAds = `
@@ -217,7 +217,7 @@ const pages = [
 <li><strong>Unsupported format</strong> — if <code>decodeAudioData</code> throws an error, re-encode to MP3 or WAV.</li>
 <li><strong>Empty transcript</strong> — confirm audio is not silent, language matches speech, and transcription was run after the model reached the ready state.</li>
 </ul>
-<p>Related guides: <a href="/how-to-transcribe-a-voice-note-to-text/">how to transcribe a voice note to text</a> and <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a>.</p>
+<p>Related guides: <a href="/how-to-convert-mp3-to-text-for-free/">how to convert MP3 to text for free</a> · <a href="/how-to-transcribe-a-voice-note-to-text/">how to transcribe a voice note to text</a> · <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a></p>
 <h2>Frequently asked questions</h2>
 <dl>
 <dt>Does transcription upload my files to a server?</dt>
@@ -341,6 +341,7 @@ Today we export captions from the browser.</pre>
 <li><strong>SRT</strong> — SubRip format with numbered cues and comma-based timestamps (<code>00:00:01,000</code>). Supported almost everywhere, including YouTube upload and most NLEs.</li>
 <li><strong>VTT</strong> — WebVTT uses a <code>WEBVTT</code> header and dot milliseconds (<code>00:00:01.000</code>). Preferred for HTML5 <code>&lt;track&gt;</code> elements. This tool exports SRT and TXT; convert SRT→VTT in a subtitle editor if a web player requires VTT.</li>
 </ul>
+<p>Related guides: <a href="/how-to-convert-mp3-to-text-for-free/">how to convert MP3 to text for free</a> · <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a> · <a href="/how-to-transcribe-a-voice-note-to-text/">how to transcribe a voice note to text</a></p>
 <h2>Frequently asked questions</h2>
 <dl>
 <dt>What is an SRT file?</dt>
@@ -530,8 +531,176 @@ Today we export captions from the browser.</pre>
 <dt>Is my voice note sent to your servers?</dt>
 <dd>No. Transcription runs locally in your browser after the Whisper model is downloaded from Hugging Face and cached. We do not operate a transcription API or receive your recordings.</dd>
 </dl>
-<p>Related guides: <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a> · <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a> · <a href="/">transcribe on the home page</a></p>
+<p>Related guides: <a href="/how-to-convert-mp3-to-text-for-free/">how to convert MP3 to text for free</a> · <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a> · <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a> · <a href="/">transcribe on the home page</a></p>
 <p><a href="/">← Start transcribing</a></p>`,
+  },
+  {
+    slug: "how-to-convert-mp3-to-text-for-free",
+    title: "How to Convert MP3 to Text for Free | Free Speech to Text",
+    description:
+      "Convert MP3, M4A, or WAV to text online for free in your browser with Whisper. Step-by-step upload, language selection, TXT and SRT export, accuracy tips, and privacy.",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: "How to convert MP3 to text for free",
+        description:
+          "Upload an MP3 or other audio file to Free Speech to Text, load the Whisper model, choose the spoken language, transcribe in the browser, then copy or download TXT or SRT.",
+        inLanguage: "en",
+        url: "https://free-speech-to-text.web-free.site/how-to-convert-mp3-to-text-for-free/",
+        step: [
+          {
+            "@type": "HowToStep",
+            position: 1,
+            name: "Open Free Speech to Text and load the model",
+            text: "On the home page, click Load model and wait while the whisper-base_timestamped ONNX weights download once from Hugging Face and cache in your browser.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 2,
+            name: "Choose the spoken language",
+            text: "Under Spoken language, select English, French, or Swahili to match the speech in your MP3 or audio file.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 3,
+            name: "Upload your MP3 or audio file",
+            text: "Drag and drop the file onto the media area or use the file picker. The page accepts audio and video types your browser can decode, including MP3, M4A, and WAV.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 4,
+            name: "Transcribe and review",
+            text: "Click Transcribe and keep the tab open until processing finishes. Read the transcript and click words to jump playback when a preview is loaded.",
+          },
+          {
+            "@type": "HowToStep",
+            position: 5,
+            name: "Export the text",
+            text: "Use Copy text, Download TXT, or Download SRT to save the result. SRT includes timestamps built from word-level cues.",
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Can I convert MP3 to text online without uploading my file to a server?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. After the Whisper model is cached, your MP3 is decoded and transcribed inside your browser. Free Speech to Text does not run a transcription API that receives your audio files.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Does this work for M4A and WAV files as well as MP3?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "In most cases, yes. The upload area accepts any audio or video MIME type your browser can decode via drag and drop or the file picker. If decoding fails, re-encode the clip to MP3 or WAV and try again.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I pick a larger Whisper model for better accuracy?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "No. This site uses a single fixed model, onnx-community whisper-base_timestamped, loaded when you click Load model. You cannot switch to medium or large Whisper variants in the interface.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How long of an MP3 can I transcribe in one go?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "There is no published minute cap in the app, but very long files take more time and memory. On phones or low-RAM tabs, split the recording into shorter segments with an audio editor, transcribe each part, and merge the text afterward.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can I download the transcript as plain text or subtitles?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. After transcription completes, use Download TXT for a plain transcript file, Copy text for the clipboard, or Download SRT for a subtitle file with timings derived from word-level timestamps.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Why is the first MP3 transcription much slower than later ones?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "The first visit downloads the Whisper ONNX model from Hugging Face and stores it in your browser cache, which can take several minutes on a slow connection. Return visits reuse the cache and spend most of the wait time on actual inference.",
+            },
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://free-speech-to-text.web-free.site/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "How to convert MP3 to text for free",
+            item: "https://free-speech-to-text.web-free.site/how-to-convert-mp3-to-text-for-free/",
+          },
+        ],
+      },
+    ],
+    body: `
+<h1>How to convert MP3 to text for free</h1>
+<p>You have a podcast episode, interview, or lecture saved as an MP3 and need searchable text without per-minute API fees. <a href="/">Free Speech to Text</a> lets you <strong>convert MP3 to text free</strong> in the browser: Whisper runs on your device through Transformers.js, so the file is not uploaded for transcription. The same steps work for many M4A or WAV files when your browser can decode them. Below is the exact home-page workflow, accuracy advice, and how to export TXT or SRT.</p>
+<h2>MP3 to text online free — without a cloud upload</h2>
+<p>Many “mp3 to text online free” services store your file on their servers. Here, you open a page, download the Whisper ONNX model once into browser cache, and <strong>transcribe MP3 to text</strong> in a Web Worker. Network traffic is mostly model weights from Hugging Face—not your recording. You need a modern browser, RAM for long clips, and time on the first model load; you do not get speaker labels, larger Whisper sizes, or a paid API dashboard.</p>
+<h2>Supported formats (MP3, M4A, WAV)</h2>
+<p>The media area accepts <code>audio/*</code> and <code>video/*</code> via drag and drop or the file picker. Browsers commonly decode <strong>MP3</strong>, <strong>M4A</strong>, <strong>WAV</strong>, OGG, and FLAC. Video uploads use the soundtrack at 16&nbsp;kHz mono for Whisper. If decoding fails, convert to MP3 or WAV and retry.</p>
+<h2 id="mp3-steps">Step-by-step: transcribe MP3 to text in the browser</h2>
+<ol>
+<li><strong>Open the transcribe page.</strong> Use the <a href="/">home page</a> in Chrome, Edge, or Firefox on a computer for the most reliable memory headroom. Phones work for short clips but struggle with hour-long MP3s.</li>
+<li><strong>Load the model.</strong> Click <strong>Load model</strong>. The app fetches <code>onnx-community/whisper-base_timestamped</code> from Hugging Face. The on-screen hint shows roughly 77&nbsp;MB on WebAssembly or about 196&nbsp;MB when WebGPU is available—your browser caches the weights afterward. Wait until loading completes and the button changes to <strong>Transcribe</strong> (or prompts you to add audio).</li>
+<li><strong>Set the spoken language.</strong> Under <strong>Spoken language</strong>, pick <strong>English</strong>, <strong>French</strong>, or <strong>Swahili</strong>. These buttons set Whisper’s language hint for the next run. The interface does not expose every Whisper language code separately; choose the language spoken for most of the recording. Wrong language settings produce nonsense text even when the audio is clear.</li>
+<li><strong>Upload your MP3.</strong> Drag the file onto the dashed media region or click to open the file picker. When decoding works, you will see a player and a “Ready” line with the sample count. You can load the built-in demo clip first if you want to test the pipeline before using your own MP3.</li>
+<li><strong>Transcribe.</strong> Click <strong>Transcribe</strong> and leave the tab in the foreground if possible. Progress appears while the Web Worker runs Whisper. Inference time is shown in milliseconds when finished; duration scales with file length and whether WebGPU accelerates the session.</li>
+<li><strong>Review and export.</strong> Read the transcript in the results panel. Words are clickable when media is loaded, which helps you spot misheard phrases against playback. Use <strong>Copy text</strong>, <strong>Download TXT</strong>, or <strong>Download SRT</strong>. Plain text is best for notes and articles; SRT is best when you need timed captions. See the <a href="/how-to-export-speech-to-text-as-srt/">SRT export guide</a> for how cues are grouped.</li>
+</ol>
+<p>Short MP3s such as voicemail or chapter snippets often finish in under a minute once the model is warm. Hour-long podcasts are normal to run, but plan for a longer wait and avoid sleeping the laptop mid-job. If transcription fails silently, confirm the file has audible speech, the language button matches the speaker, and the model reached the ready state before you clicked <strong>Transcribe</strong>.</p>
+<p>The same <strong>Transcribe</strong> button handles MP3, WAV, and microphone input. Only the fixed timestamped <code>whisper-base</code> model is available—no medium or large Whisper in the UI. WebGPU is used when the browser supports it; otherwise WebAssembly runs the worker.</p>
+<h2>Accuracy tips for MP3 recordings</h2>
+<ul>
+<li><strong>Background noise</strong> — use the cleanest mix you have; whisper-base does not remove room echo.</li>
+<li><strong>Multiple speakers</strong> — there are no speaker labels; overlapping talk may drop words.</li>
+<li><strong>Long MP3 files</strong> — split into 15–30&nbsp;minute segments with an audio editor, transcribe each part, and merge text in order.</li>
+<li><strong>Music under speech</strong> — loud beds reduce accuracy; lower music before you transcribe important quotes.</li>
+<li><strong>Names and numbers</strong> — proofread rare proper nouns and digit strings before publishing.</li>
+</ul>
+<h2>Privacy</h2>
+<p>Your MP3 is processed in the browser tab; we do not operate a transcription API that receives uploads. Model weights load from Hugging Face and cache locally. Ads on the page follow third-party policies (see <a href="/privacy/">Privacy Policy</a>). Clear site data to remove cached model files on shared devices.</p>
+<h2>Limits</h2>
+<p>There is no fixed minute cap in code, but very long files need memory and time—split audio on phones or tight tabs. Export is TXT, SRT, or clipboard copy only (no built-in VTT). The first visit requires downloading the model; later visits are faster once the cache is warm. For live dictation instead of an existing file, use <strong>Start microphone</strong> on the home page; uploaded MP3s usually sound clearer than a replay through the mic. More capture options are in <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a>.</p>
+<p>Related guides: <a href="/how-to-transcribe-audio-to-text-in-the-browser/">how to transcribe audio to text in the browser</a> · <a href="/how-to-export-speech-to-text-as-srt/">how to export speech to text as SRT</a> · <a href="/how-to-transcribe-a-voice-note-to-text/">how to transcribe a voice note to text</a></p>
+<h2>Frequently asked questions</h2>
+<dl>
+<dt>Can I convert MP3 to text online without uploading my file to a server?</dt>
+<dd>Yes. After the Whisper model is cached, your MP3 is decoded and transcribed inside your browser. Free Speech to Text does not run a transcription API that receives your audio files.</dd>
+<dt>Does this work for M4A and WAV files as well as MP3?</dt>
+<dd>In most cases, yes. The upload area accepts any audio or video MIME type your browser can decode. If decoding fails, re-encode the clip to MP3 or WAV and try again.</dd>
+<dt>Can I pick a larger Whisper model for better accuracy?</dt>
+<dd>No. This site uses a single fixed model, whisper-base_timestamped, when you click Load model. You cannot switch to larger Whisper variants in the interface.</dd>
+<dt>How long of an MP3 can I transcribe in one go?</dt>
+<dd>There is no published minute cap, but very long files take more time and memory. On low-RAM devices, split the recording into shorter segments and merge the text afterward.</dd>
+<dt>Can I download the transcript as plain text or subtitles?</dt>
+<dd>Yes. Use Download TXT, Copy text, or Download SRT after transcription completes.</dd>
+<dt>Why is the first MP3 transcription much slower than later ones?</dt>
+<dd>The first visit downloads the Whisper ONNX model into your browser cache. Later runs reuse the cache and spend most of the time on inference.</dd>
+</dl>
+<p><a href="/">← Upload an MP3 and transcribe</a></p>`,
   },
 ];
 
